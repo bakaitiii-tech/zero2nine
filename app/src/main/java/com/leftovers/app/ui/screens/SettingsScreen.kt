@@ -446,6 +446,10 @@ class SettingsViewModel(
         viewModelScope.launch { settingsRepository.setUpdateCheck(enabled) }
     }
 
+    fun setQuickAddShortcut(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setQuickAddShortcut(enabled) }
+    }
+
     /** Asks GitHub now; [onResult] says what it found. */
     fun checkForUpdate(context: Context, onResult: (String) -> Unit) {
         viewModelScope.launch {
@@ -1180,6 +1184,20 @@ fun SettingsScreen(
                             NavRow(Lucide.Tag, "Categories", null, onManageCategories)
                             RowDivider()
                             NavRow(Lucide.Wallet, "Accounts", "Cash, bank, cards", onOpenAccounts)
+                            RowDivider()
+                            ToggleRow(
+                                Lucide.Zap,
+                                "Quick add pop-up",
+                                s.quickAddShortcut,
+                                { enabled ->
+                                    if (com.leftovers.app.QuickAddShortcut.setEnabled(context, enabled)) {
+                                        viewModel.setQuickAddShortcut(enabled)
+                                    } else {
+                                        toast("Android couldn't add the launcher shortcut")
+                                    }
+                                },
+                                detail = "Hold the Leftovers icon and tap Quick add. Android doesn't let apps bind the power button.",
+                            )
                         }
                     }
                 }

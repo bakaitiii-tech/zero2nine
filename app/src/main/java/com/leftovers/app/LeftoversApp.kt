@@ -111,6 +111,7 @@ class AppContainer(private val context: Context) {
         paymentApps.clear()
         com.leftovers.app.util.DetectionLog.clear(context)
         settings.clearAll()
+        QuickAddShortcut.setEnabled(context, false)
     }
 
     /** Looks for a newer version on GitHub; one found goes to the bell and Notices. Returns it, or null. */

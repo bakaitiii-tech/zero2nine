@@ -19,6 +19,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -28,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.backdrops.layerBackdrop
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
@@ -37,7 +40,10 @@ import com.leftovers.app.data.ThemeMode
 import com.leftovers.app.ui.LeftoversNavHost
 import com.leftovers.app.ui.components.AuroraBackground
 import com.leftovers.app.ui.components.LocalHazeState
+import com.leftovers.app.ui.components.LocalUndo
+import com.leftovers.app.ui.components.UndoState
 import com.leftovers.app.ui.screens.LockScreen
+import com.leftovers.app.ui.screens.EditorScreen
 import com.leftovers.app.ui.screens.WelcomeScreen
 import com.leftovers.app.ui.theme.LeftoversTheme
 import com.leftovers.app.ui.theme.LocalAppColors
@@ -50,12 +56,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** FragmentActivity because the biometric prompt needs it. */
-class MainActivity : FragmentActivity() {
+open class MainActivity : FragmentActivity() {
     companion object {
         const val EXTRA_OPEN_ADD = "open_add"
         private const val OWN_SCREEN_GRACE_MS = 10 * 60_000L
         private const val SYNC_AFTER_LAUNCH_MS = 1_200L
     }
+
+    protected open val quickAddWindow: Boolean = false
 
     /** Set when the widget or reminder asks to jump straight to "add". */
     private var openAddRequest by mutableStateOf(false)
@@ -152,12 +160,29 @@ class MainActivity : FragmentActivity() {
                         LocalHazeState provides hazeState,
                         LocalContentColor provides LocalAppColors.current.textPrimary,
                     ) {
-                        Box(Modifier.fillMaxSize()) {
+                        Box(
+                            Modifier.fillMaxSize().then(
+                                if (quickAddWindow) Modifier.clip(RoundedCornerShape(28.dp)) else Modifier,
+                            ),
+                        ) {
                             // The aurora is a blur source so frosted bars pick up its colour.
                             AuroraBackground(Modifier.hazeSource(hazeState, zIndex = 0f).then(if (liquidCards) Modifier.layerBackdrop(bgBackdrop) else Modifier))
                             when {
                                 !s.onboarded -> WelcomeScreen(defaultCurrency = s.currencyCode) { code ->
                                     scope.launch { container.settings.completeOnboarding(code) }
+                                }
+                                !showLock && quickAddWindow -> {
+                                    val undo = remember { UndoState(scope) }
+                                    CompositionLocalProvider(LocalUndo provides undo) {
+                                        EditorScreen(
+                                            onClose = { finish() },
+                                            onSaved = {
+                                                android.widget.Toast.makeText(this@MainActivity, it, android.widget.Toast.LENGTH_SHORT).show()
+                                                finish()
+                                            },
+                                            onManageCategories = { finish() },
+                                        )
+                                    }
                                 }
                                 !showLock -> LeftoversNavHost(
                                     openAdd = openAddRequest,

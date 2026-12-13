@@ -67,6 +67,7 @@ object SettingsIndex {
             Entry("Home screen widgets", APPEARANCE, Lucide.Palette, "widget launcher"),
             Entry("App lock", SECURITY, Lucide.Lock, "pin password fingerprint face biometric privacy"),
             Entry("Block screenshots", SECURITY, Lucide.Camera, "privacy recent apps screen record"),
+            Entry("Quick add pop-up", GENERAL, Lucide.Zap, "shortcut launcher floating window power button"),
             Entry("Remind me before bills", REMINDERS, Lucide.Repeat, "recurring subscription due notification"),
             Entry("Daily reminder", REMINDERS, Lucide.Bell, "notification log every day"),
             Entry("Budget alerts", REMINDERS, Lucide.Bell, "limit overspend notification warning"),
