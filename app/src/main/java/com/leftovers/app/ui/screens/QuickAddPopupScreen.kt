@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -88,7 +87,7 @@ fun QuickAddPopupScreen(
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(50.dp)
+                .height(58.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(colors.glass)
                 .border(1.dp, colors.borderTop, RoundedCornerShape(16.dp))
@@ -106,7 +105,7 @@ fun QuickAddPopupScreen(
                 if (viewModel.amountText.isEmpty()) {
                     Text(
                         "0",
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineMedium,
                         color = colors.textTertiary,
                     )
                 }
@@ -115,7 +114,7 @@ fun QuickAddPopupScreen(
                     onValueChange = viewModel::typeAmount,
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    textStyle = MaterialTheme.typography.headlineSmall.copy(color = colors.textPrimary),
+                    textStyle = MaterialTheme.typography.headlineMedium.copy(color = colors.textPrimary),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     cursorBrush = SolidColor(colors.accent),
                 )
@@ -140,7 +139,7 @@ fun QuickAddPopupScreen(
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(30.dp)
+                .height(36.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(colors.glass),
             horizontalArrangement = Arrangement.spacedBy(3.dp),
@@ -162,21 +161,22 @@ fun QuickAddPopupScreen(
         Row(
             Modifier
                 .fillMaxWidth()
-                .weight(1f),
+                .height(116.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
-                Modifier.weight(1f).fillMaxHeight(),
+                Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 CategorySearchField(
                     categorySearch,
                     onChange = { categorySearch = it.take(50) },
-                    modifier = Modifier.fillMaxWidth().height(28.dp),
+                    modifier = Modifier.fillMaxWidth().height(32.dp),
                 )
                 if (filteredCategories.isEmpty()) {
                     Box(
-                        Modifier.fillMaxWidth().height(36.dp),
+                        Modifier.fillMaxWidth().height(42.dp),
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         Text(
@@ -187,7 +187,7 @@ fun QuickAddPopupScreen(
                     }
                 } else {
                     LazyRow(
-                        Modifier.fillMaxWidth().height(36.dp),
+                        Modifier.fillMaxWidth().height(42.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -204,14 +204,14 @@ fun QuickAddPopupScreen(
                     value = tag,
                     onChange = { tag = it.take(50) },
                     placeholder = "# Tag",
-                    modifier = Modifier.fillMaxWidth().height(30.dp),
+                    modifier = Modifier.fillMaxWidth().height(34.dp),
                 )
             }
 
             Box(
                 Modifier
-                    .width(72.dp)
-                    .fillMaxHeight()
+                    .width(68.dp)
+                    .height(44.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(if (canSave) colors.accent else colors.glassStrong)
                     .clickable(enabled = canSave) {
@@ -252,7 +252,7 @@ private fun QuickTypeButton(label: String, selected: Boolean, modifier: Modifier
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.titleSmall,
             color = if (selected) colors.onAccent else colors.textSecondary,
             maxLines = 1,
         )
@@ -279,14 +279,14 @@ private fun CategorySearchField(value: String, onChange: (String) -> Unit, modif
         )
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
             if (value.isEmpty()) {
-                Text("Search category", style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
+                Text("Search category", style = MaterialTheme.typography.labelMedium, color = colors.textTertiary)
             }
             BasicTextField(
                 value = value,
                 onValueChange = onChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                textStyle = MaterialTheme.typography.labelSmall.copy(color = colors.textPrimary),
+                textStyle = MaterialTheme.typography.labelMedium.copy(color = colors.textPrimary),
                 cursorBrush = SolidColor(colors.accent),
             )
         }
@@ -298,20 +298,20 @@ private fun CategoryChip(category: Category, selected: Boolean, onClick: () -> U
     val colors = LocalAppColors.current
     Row(
         Modifier
-            .height(32.dp)
+            .height(38.dp)
             .clip(RoundedCornerShape(11.dp))
             .background(if (selected) colors.accent else colors.glass)
             .border(1.dp, if (selected) colors.accent else colors.borderTop, RoundedCornerShape(11.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        CategoryIcon(category.emoji, category.color, size = 18.dp)
+        CategoryIcon(category.emoji, category.color, size = 20.dp)
         Text(
             category.name,
             modifier = Modifier.widthIn(max = 110.dp),
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelMedium,
             color = if (selected) colors.onAccent else colors.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -336,14 +336,14 @@ private fun QuickEntryField(
         contentAlignment = Alignment.CenterStart,
     ) {
         if (value.isEmpty()) {
-            Text(placeholder, style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
+            Text(placeholder, style = MaterialTheme.typography.labelMedium, color = colors.textTertiary)
         }
         BasicTextField(
             value = value,
             onValueChange = onChange,
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            textStyle = MaterialTheme.typography.labelSmall.copy(color = colors.textPrimary),
+            textStyle = MaterialTheme.typography.labelMedium.copy(color = colors.textPrimary),
             cursorBrush = SolidColor(colors.accent),
         )
     }
