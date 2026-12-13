@@ -13,13 +13,13 @@ class QuickAddActivity : MainActivity() {
             val density = resources.displayMetrics.density
             val widthDp = (resources.configuration.screenWidthDp - 16).coerceIn(280, 480)
             val screenHeightDp = resources.configuration.screenHeightDp
-            val heightDp = (screenHeightDp / 3).coerceIn(200, screenHeightDp)
+            val heightDp = (screenHeightDp / 3).coerceIn(220, screenHeightDp)
             window.setLayout((widthDp * density).toInt(), (heightDp * density).toInt())
             window.setGravity(Gravity.TOP or Gravity.CENTER_HORIZONTAL)
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             window.attributes = window.attributes.apply {
                 y = (16 * density).toInt()
-                dimAmount = 0.42f
+                dimAmount = 0.26f
             }
         }
     }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Leftovers</string>
+    <string name="app_name">Zero2nine</string>
     <string name="tile_add_expense">Add expense</string>
     <string name="quick_add_shortcut">Quick add pop-up</string>
     <string name="month_widget_description">See what\'s left of this month\'s budget</string>

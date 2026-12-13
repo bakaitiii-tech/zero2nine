@@ -464,6 +464,13 @@ class EditorViewModel(
         cursor = if (placed == null) null else result.cursor
     }
 
+    fun typeAmount(text: String) {
+        AmountInput.sanitize(text)?.let {
+            amountText = it
+            cursor = null
+        }
+    }
+
     fun clearAmount() {
         amountText = ""
         cursor = null

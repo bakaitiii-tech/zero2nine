@@ -163,8 +163,10 @@ open class MainActivity : FragmentActivity() {
                                 if (quickAddWindow) Modifier.clip(RoundedCornerShape(28.dp)) else Modifier,
                             ),
                         ) {
-                            // The aurora is a blur source so frosted bars pick up its colour.
-                            AuroraBackground(Modifier.hazeSource(hazeState, zIndex = 0f).then(if (liquidCards) Modifier.layerBackdrop(bgBackdrop) else Modifier))
+                            if (!quickAddWindow) {
+                                // The aurora is a blur source so frosted bars pick up its colour.
+                                AuroraBackground(Modifier.hazeSource(hazeState, zIndex = 0f).then(if (liquidCards) Modifier.layerBackdrop(bgBackdrop) else Modifier))
+                            }
                             when {
                                 !s.onboarded -> WelcomeScreen(defaultCurrency = s.currencyCode) { code ->
                                     scope.launch { container.settings.completeOnboarding(code) }
