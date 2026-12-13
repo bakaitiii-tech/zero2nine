@@ -46,7 +46,7 @@ import java.time.LocalDate
 import kotlin.math.abs
 
 /**
- * Money owed that a friend sent from their Leftovers, opened from the link in their message: what it says, the
+ * Money owed that a friend sent from their Zero2nine, opened from the link in their message: what it says, the
  * other way round (what they lent, you borrowed), to add to Money owed under their name. Entries already added
  * from an earlier message are left out, so tapping a link twice adds nothing twice.
  */
@@ -98,7 +98,7 @@ fun SharedOwedSheet(sent: SharedOwed.Shared, onDismiss: () -> Unit) {
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("From a friend's Leftovers", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary)
+            Text("From a friend's Zero2nine", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary)
             if (fresh.isEmpty()) {
                 Text("This is already in your Money owed. Nothing was added again.", style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
                 PrimaryButton("Done", onDismiss, Modifier.fillMaxWidth())

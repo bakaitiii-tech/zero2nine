@@ -138,7 +138,7 @@ fun DetectionSheet(keywords: Set<String>, onChange: (Set<String>) -> Unit, onDis
             val smsAllowed = ContextCompat.checkSelfPermission(context, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
             if (!smsAllowed) {
                 Text(
-                    "SMS permission is off, so bank SMS can't be read. Allow it in Android Settings → Apps → Leftovers → Permissions → SMS.",
+                    "SMS permission is off, so bank SMS can't be read. Allow it in Android Settings → Apps → Zero2nine → Permissions → SMS.",
                     style = MaterialTheme.typography.bodySmall,
                     color = c.warning,
                 )

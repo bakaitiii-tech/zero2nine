@@ -65,7 +65,7 @@ fun LockScreen(
             Icon(Lucide.Lock, contentDescription = null, tint = c.accent, modifier = Modifier.size(32.dp).align(Alignment.Center))
         }
         Spacer(Modifier.height(24.dp))
-        Text("Leftovers is locked", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary)
+        Text("Zero2nine is locked", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary)
         Spacer(Modifier.height(8.dp))
         if (kind == null) {
             Text(

@@ -91,7 +91,7 @@ class SmsReceiver : BroadcastReceiver() {
                 // The user's own keywords count too, for banks the built-in words miss.
                 val check = SmsParser.check(body, s.detectionKeywords)
                 // One the rules couldn't read (not an OTP or offer they skipped): the phone's own AI tries, where there is
-                // one. Android lets it answer only while Leftovers is open.
+                // one. Android lets it answer only while Zero2nine is open.
                 val byAi = if (check.parsed == null && !check.reason.startsWith("Skipped")) com.leftovers.app.ai.OnDevice.readPayment(body) else null
                 val parsed = check.parsed ?: byAi
                 if (parsed != null) {

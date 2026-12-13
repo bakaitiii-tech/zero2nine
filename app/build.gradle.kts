@@ -51,12 +51,12 @@ android {
     }
 
     buildTypes {
-        // Test builds install next to the real app (as "Leftovers Dev") instead of replacing it.
+        // Test builds install next to the real app (as "Zero2nine Dev") instead of replacing it.
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             // Signed with the release key when it's available (local builds, and CI builds of dev), so each
-            // new Leftovers Dev installs over the last one instead of failing with "App not installed".
+            // new Zero2nine Dev installs over the last one instead of failing with "App not installed".
             signingConfigs.findByName("release")?.let { signingConfig = it }
             // Money owed links it sends open it, not the real app (see SharedOwed and the manifest).
             manifestPlaceholders["linkPage"] = "/Leftovers/add-dev"
@@ -75,7 +75,7 @@ android {
             if (onDeviceAi != null) proguardFile("proguard-ondevice.pro")
         }
         // The Dev build testers install from GitHub: optimized like a release, so its speed is the real app's
-        // (a debug build starts about three times slower and stutters), but it installs as Leftovers Dev.
+        // (a debug build starts about three times slower and stutters), but it installs as Zero2nine Dev.
         create("dev") {
             initWith(getByName("release"))
             applicationIdSuffix = ".dev"

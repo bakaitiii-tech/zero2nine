@@ -175,7 +175,7 @@ private fun Opening(list: LazyListState) {
         Column(Modifier.graphicsLayer { alpha = rise; translationY = (1f - rise) * 40f }, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = inkDark)) { append("Leftovers ") }
+                    withStyle(SpanStyle(color = inkDark)) { append("Zero2nine ") }
                     withStyle(SpanStyle(color = Color(0xFF7A6CF0))) { append(number) }
                 },
                 style = TextStyle(fontSize = 44.sp, lineHeight = 48.sp, letterSpacing = (-1.5).sp, fontWeight = FontWeight.Bold),

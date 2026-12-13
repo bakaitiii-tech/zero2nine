@@ -220,7 +220,7 @@
       const left = allowance - spentToday;
       $("#end-text").textContent = left >= 0
         ? `${fmt(left)} left for today, with ${fmt(spentToday)} spent.`
-        : `${fmt(-left)} over today. Leftovers spreads that over the rest of the month.`;
+        : `${fmt(-left)} over today. Zero2nine spreads that over the rest of the month.`;
     }
     layoutDeck();
   }
@@ -361,7 +361,7 @@
     draw();
   });
 
-  // ---- The Get Leftovers sheet ----
+  // ---- The Get Zero2nine sheet ----
   const sheet = $("#sheet"), scrim = $("#scrim"), grab = $("#sheet-grab");
   const sheetY = new Spring(1); // 0 open, 1 closed (as a share of its height)
   let sheetOpen = false, opener = null;
@@ -386,7 +386,7 @@
     opener?.focus?.({ preventScroll: true });
   }
   $$("[data-open-sheet]").forEach((b) => b.addEventListener("click", () => openSheet(b)));
-  // Linked to with #get (as from a friend's money-owed link, for someone without the app): Get Leftovers opens.
+  // Linked to with #get (as from a friend's money-owed link, for someone without the app): Get Zero2nine opens.
   if (location.hash === "#get") requestAnimationFrame(() => openSheet());
   $("#sheet-close").addEventListener("click", () => closeSheet());
   scrim.addEventListener("click", () => closeSheet());
@@ -431,9 +431,9 @@
     includePrereleases: true, fallbackToOlderReleases: false, filterReleaseTitlesByRegEx: "^Dev build",
     filterReleaseNotesByRegEx: "", verifyLatestTag: false, useLatestAssetDateAsReleaseDate: true, releaseTitleAsVersion: false,
     trackOnly: false, versionExtractionRegEx: "", matchGroupToUse: "", versionDetection: false, releaseDateAsVersion: true,
-    apkFilterRegEx: "leftovers-dev\\.apk", invertAPKFilter: false, autoApkFilterByArch: true, appName: "Leftovers Dev",
+    apkFilterRegEx: "leftovers-dev\\.apk", invertAPKFilter: false, autoApkFilterByArch: true, appName: "Zero2nine Dev",
   };
-  const devApp = { id: "com.leftovers.app.dev", url: "https://github.com/saisaharsh3/Leftovers", author: "saisaharsh3", name: "Leftovers Dev", preferredApkIndex: 0, additionalSettings: JSON.stringify(devSettings) };
+  const devApp = { id: "com.leftovers.app.dev", url: "https://github.com/saisaharsh3/Leftovers", author: "saisaharsh3", name: "Zero2nine Dev", preferredApkIndex: 0, additionalSettings: JSON.stringify(devSettings) };
   const deep = "obtainium://app/" + encodeURIComponent(JSON.stringify(devApp));
   $("#dev-obtainium").href = "https://apps.obtainium.imranr.dev/redirect?r=" + encodeURIComponent(deep);
 

@@ -40,7 +40,7 @@ class LeftoversApp : Application() {
         private set
 
     override fun onCreate() {
-        // Leftovers Dev sends links to its own page, so they open Leftovers Dev and the real app's open the real one.
+        // Zero2nine Dev sends links to its own page, so they open Zero2nine Dev and the real app's open the real one.
         com.leftovers.app.util.SharedOwed.devBuild = packageName.endsWith(".dev")
         super.onCreate()
         // A crash leaves a short report the app offers to send next time; nothing is sent by itself.
@@ -121,7 +121,7 @@ class AppContainer(private val context: Context) {
             ?.also { settings.setUpdateAvailable(com.leftovers.app.util.UpdateCheck.encode(it)) }
 
     fun start() {
-        // A newer version, when the app opens: always for Leftovers Dev (testers get it from GitHub, and a new build
+        // A newer version, when the app opens: always for Zero2nine Dev (testers get it from GitHub, and a new build
         // comes out most days), and for the app when "Tell me about new versions" is on. Otherwise only when asked.
         scope.launch {
             delay(STARTUP_QUIET_MS)
@@ -250,7 +250,7 @@ class AppContainer(private val context: Context) {
                 },
                 { add("Couldn't sync") },
             )
-            update.soon()?.let { add(if (com.leftovers.app.util.UpdateCheck.isDevBuild(context)) "A new Dev build is out" else "Leftovers ${it.version} is out") }
+            update.soon()?.let { add(if (com.leftovers.app.util.UpdateCheck.isDevBuild(context)) "A new Dev build is out" else "Zero2nine ${it.version} is out") }
         }
         return parts.joinToString(" · ").ifEmpty { if (slow.any { it.isActive }) "Still checking in the background" else "Up to date" }
     }

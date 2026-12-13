@@ -15,7 +15,7 @@ class BackupPasswordException(message: String) : Exception(message)
 
 /**
  * Password protection for backup files: AES-256-GCM with a key stretched from the password by
- * PBKDF2. The file stays JSON, so it is still recognisable as a Leftovers backup.
+ * PBKDF2. The file stays JSON, so it is still recognisable as a Zero2nine backup.
  */
 object BackupCrypto {
     private const val ITERATIONS = 150_000

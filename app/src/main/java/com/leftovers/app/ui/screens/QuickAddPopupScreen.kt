@@ -1,5 +1,15 @@
 package com.leftovers.app.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +34,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,8 +46,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -44,6 +58,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.leftovers.app.data.Category
 import com.leftovers.app.data.TxType
 import com.leftovers.app.data.withTags
+import com.leftovers.app.data.allTags
 import com.leftovers.app.ui.AppViewModelProvider
 import com.leftovers.app.ui.components.CategoryIcon
 import com.leftovers.app.ui.icons.Lucide
@@ -62,11 +77,18 @@ fun QuickAddPopupScreen(
     val categories by viewModel.categories.collectAsStateWithLifecycle()
     val history by viewModel.history.collectAsStateWithLifecycle()
     var tag by rememberSaveable { mutableStateOf("") }
+    var tagSuggestionsDismissed by rememberSaveable { mutableStateOf(false) }
     var categorySearch by rememberSaveable { mutableStateOf("") }
     val typeCategories = viewModel.sortedCategories(categories, history)
     val filteredCategories = remember(typeCategories, categorySearch) {
         typeCategories.filter { it.name.contains(categorySearch.trim(), ignoreCase = true) }
     }
+    val usedTags = remember(history) { history.allTags() }
+    val tagQuery = tag.trim().removePrefix("#").lowercase()
+    val tagSuggestions = remember(usedTags, tagQuery) {
+        usedTags.filter { tagQuery.isEmpty() || (it.startsWith(tagQuery) && it != tagQuery) }.take(6)
+    }
+    var tagFocused by rememberSaveable { mutableStateOf(false) }
     val canSave = viewModel.amountMinor > 0 &&
         selectedCategoryExists(typeCategories, viewModel.categoryId)
 
@@ -174,46 +196,84 @@ fun QuickAddPopupScreen(
                     onChange = { categorySearch = it.take(50) },
                     modifier = Modifier.fillMaxWidth().height(32.dp),
                 )
-                if (filteredCategories.isEmpty()) {
-                    Box(
-                        Modifier.fillMaxWidth().height(42.dp),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        Text(
-                            "No categories found",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = colors.textTertiary,
-                        )
+                AnimatedContent(
+                    targetState = filteredCategories,
+                    transitionSpec = {
+                        (fadeIn(tween(180)) + slideInHorizontally(tween(220)) { it / 12 })
+                            .togetherWith(fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { -it / 12 })
+                    },
+                    label = "quickAddCategoryList",
+                ) { displayedCategories ->
+                    if (displayedCategories.isEmpty()) {
+                        Box(
+                            Modifier.fillMaxWidth().height(42.dp),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Text(
+                                "No categories found",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = colors.textTertiary,
+                            )
+                        }
+                    } else {
+                        LazyRow(
+                            Modifier.fillMaxWidth().height(42.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            items(displayedCategories, key = { it.id }) { category ->
+                                CategoryChip(
+                                    category = category,
+                                    selected = category.id == viewModel.categoryId,
+                                    onClick = { viewModel.selectCategory(category.id) },
+                                )
+                            }
+                        }
                     }
-                } else {
-                    LazyRow(
-                        Modifier.fillMaxWidth().height(42.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                }
+                Box(Modifier.fillMaxWidth()) {
+                    QuickEntryField(
+                        value = tag,
+                        onChange = {
+                            tag = it.take(50)
+                            tagSuggestionsDismissed = false
+                        },
+                        onFocusChanged = { focused ->
+                            tagFocused = focused
+                            if (focused) tagSuggestionsDismissed = false
+                        },
+                        placeholder = "# Tag",
+                        modifier = Modifier.fillMaxWidth().height(34.dp),
+                    )
+                    DropdownMenu(
+                        expanded = tagFocused && tagSuggestions.isNotEmpty() && !tagSuggestionsDismissed,
+                        onDismissRequest = { tagSuggestionsDismissed = true },
                     ) {
-                        items(filteredCategories, key = { it.id }) { category ->
-                            CategoryChip(
-                                category = category,
-                                selected = category.id == viewModel.categoryId,
-                                onClick = { viewModel.selectCategory(category.id) },
+                        tagSuggestions.forEach { suggestion ->
+                            DropdownMenuItem(
+                                text = { Text("#$suggestion") },
+                                onClick = {
+                                    tag = "#$suggestion"
+                                    tagSuggestionsDismissed = true
+                                    tagFocused = false
+                                },
                             )
                         }
                     }
                 }
-                QuickEntryField(
-                    value = tag,
-                    onChange = { tag = it.take(50) },
-                    placeholder = "# Tag",
-                    modifier = Modifier.fillMaxWidth().height(34.dp),
-                )
             }
 
             Box(
                 Modifier
                     .width(68.dp)
-                    .height(44.dp)
+                    .height(116.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(if (canSave) colors.accent else colors.glassStrong)
+                    .background(
+                        animateColorAsState(
+                            if (canSave) colors.accent else colors.glassStrong,
+                            label = "quickAddButtonColor",
+                        ).value,
+                    )
                     .clickable(enabled = canSave) {
                         val cleanTag = tag.trim().removePrefix("#")
                             .filter { it.isLetterOrDigit() || it == '_' || it == '-' }
@@ -231,7 +291,7 @@ fun QuickAddPopupScreen(
             ) {
                 Text(
                     "Add",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     color = if (canSave) colors.onAccent else colors.textTertiary,
                 )
             }
@@ -242,18 +302,34 @@ fun QuickAddPopupScreen(
 @Composable
 private fun QuickTypeButton(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val colors = LocalAppColors.current
+    val background by animateColorAsState(
+        if (selected) colors.accent else colors.glass,
+        animationSpec = tween(durationMillis = 220),
+        label = "quickTypeBackground",
+    )
+    val foreground by animateColorAsState(
+        if (selected) colors.onAccent else colors.textSecondary,
+        animationSpec = tween(durationMillis = 220),
+        label = "quickTypeForeground",
+    )
+    val scale by animateFloatAsState(
+        if (selected) 1f else 0.985f,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
+        label = "quickTypeScale",
+    )
     Box(
         modifier
             .fillMaxSize()
+            .scale(scale)
             .clip(RoundedCornerShape(9.dp))
-            .background(if (selected) colors.accent else colors.glass)
+            .background(background)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
             style = MaterialTheme.typography.titleSmall,
-            color = if (selected) colors.onAccent else colors.textSecondary,
+            color = foreground,
             maxLines = 1,
         )
     }
@@ -296,11 +372,27 @@ private fun CategorySearchField(value: String, onChange: (String) -> Unit, modif
 @Composable
 private fun CategoryChip(category: Category, selected: Boolean, onClick: () -> Unit) {
     val colors = LocalAppColors.current
+    val background by animateColorAsState(
+        if (selected) colors.accent else colors.glass,
+        animationSpec = tween(durationMillis = 200),
+        label = "categoryChipBackground",
+    )
+    val foreground by animateColorAsState(
+        if (selected) colors.onAccent else colors.textPrimary,
+        animationSpec = tween(durationMillis = 200),
+        label = "categoryChipForeground",
+    )
+    val scale by animateFloatAsState(
+        if (selected) 1f else 0.98f,
+        animationSpec = spring(dampingRatio = 0.74f, stiffness = 430f),
+        label = "categoryChipScale",
+    )
     Row(
         Modifier
             .height(38.dp)
+            .scale(scale)
             .clip(RoundedCornerShape(11.dp))
-            .background(if (selected) colors.accent else colors.glass)
+            .background(background)
             .border(1.dp, if (selected) colors.accent else colors.borderTop, RoundedCornerShape(11.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp),
@@ -312,7 +404,7 @@ private fun CategoryChip(category: Category, selected: Boolean, onClick: () -> U
             category.name,
             modifier = Modifier.widthIn(max = 110.dp),
             style = MaterialTheme.typography.labelMedium,
-            color = if (selected) colors.onAccent else colors.textPrimary,
+            color = foreground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -323,6 +415,7 @@ private fun CategoryChip(category: Category, selected: Boolean, onClick: () -> U
 private fun QuickEntryField(
     value: String,
     onChange: (String) -> Unit,
+    onFocusChanged: (Boolean) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
 ) {
@@ -341,7 +434,7 @@ private fun QuickEntryField(
         BasicTextField(
             value = value,
             onValueChange = onChange,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().onFocusChanged { onFocusChanged(it.isFocused) },
             singleLine = true,
             textStyle = MaterialTheme.typography.labelMedium.copy(color = colors.textPrimary),
             cursorBrush = SolidColor(colors.accent),

@@ -162,7 +162,7 @@ object StatementPdf {
         var y = MARGIN + 6f
 
         // Header
-        pen.text(c, "Leftovers", MARGIN, y, 10f, MUTED)
+        pen.text(c, "Zero2nine", MARGIN, y, 10f, MUTED)
         pen.text(c, "Made ${LocalDate.now().format(made)}", PAGE_W - MARGIN, y, 9f, MUTED, align = Paint.Align.RIGHT)
         y += 30f
         pen.text(c, "${s.title} statement", MARGIN, y, 24f, INK, bold = true)
@@ -341,7 +341,7 @@ object StatementPdf {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "application/pdf"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "Leftovers · $title statement")
+            putExtra(Intent.EXTRA_SUBJECT, "Zero2nine · $title statement")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         return Intent.createChooser(send, "Share statement")
@@ -390,7 +390,7 @@ object StatementPdf {
         }
 
         fun footer(c: Canvas, page: Int) {
-            text(c, "Made on this phone with Leftovers · page $page", PAGE_W / 2f, PAGE_H - 24f, 8f, MUTED, align = Paint.Align.CENTER)
+            text(c, "Made on this phone with Zero2nine · page $page", PAGE_W / 2f, PAGE_H - 24f, 8f, MUTED, align = Paint.Align.CENTER)
         }
     }
 }

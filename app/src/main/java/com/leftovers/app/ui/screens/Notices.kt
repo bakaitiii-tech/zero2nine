@@ -122,7 +122,7 @@ private fun VersionHero(version: String, compact: Boolean = false) {
                 brush = Brush.verticalGradient(listOf(c.textPrimary, c.textPrimary.copy(alpha = 0.78f))),
             ),
         )
-        Text(if (compact) "What's New in Leftovers" else "Leftovers", style = MaterialTheme.typography.titleLarge, color = c.textPrimary)
+        Text(if (compact) "What's New in Zero2nine" else "Zero2nine", style = MaterialTheme.typography.titleLarge, color = c.textPrimary)
         if (!compact) Text(version, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
     }
 }
@@ -199,7 +199,7 @@ fun NoticesScreen(onBack: () -> Unit, viewModel: NoticesViewModel = androidx.lif
     val checkOn = s?.updateCheck
     var highlights by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     LaunchedEffect(update) { update?.let(viewModel::seen) }
-    // Leftovers Dev always looks, as testers want each new build; the app when its setting is on.
+    // Zero2nine Dev always looks, as testers want each new build; the app when its setting is on.
     LaunchedEffect(checkOn) { if ((checkOn == true || UpdateCheck.isDevBuild(context)) && update == null && UpdateCheck.autoCheckDue(context)) viewModel.checkForUpdate(context) }
     fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     // This version's notes: the Dev build's page, or the release's.
@@ -231,7 +231,7 @@ fun NoticesScreen(onBack: () -> Unit, viewModel: NoticesViewModel = androidx.lif
                             val dev = update?.version?.startsWith("Dev") == true
                             Text(
                                 when {
-                                    update != null -> if (dev) "A new Dev build is out" else "Leftovers ${update.version} is out"
+                                    update != null -> if (dev) "A new Dev build is out" else "Zero2nine ${update.version} is out"
                                     checking -> "Looking for a new version…"
                                     checkResult?.startsWith("Couldn't check") == true -> "Couldn't check right now"
                                     else -> "Version up to date"

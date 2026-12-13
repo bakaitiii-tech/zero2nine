@@ -36,7 +36,7 @@ object CrashReports {
     internal fun report(context: Context, error: Throwable): String {
         val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
         return buildString {
-            append("Leftovers ").append(version).append('\n')
+            append("Zero2nine ").append(version).append('\n')
             append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n")
             append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append("\n\n")
             append(error.stackTraceToString().take(12_000))
@@ -59,7 +59,7 @@ object CrashReports {
     fun email(context: Context, report: String) {
         val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
             .putExtra(Intent.EXTRA_EMAIL, arrayOf(EMAIL))
-            .putExtra(Intent.EXTRA_SUBJECT, "Leftovers crash report")
+            .putExtra(Intent.EXTRA_SUBJECT, "Zero2nine crash report")
             .putExtra(Intent.EXTRA_TEXT, "What were you doing when it closed?\n\n\n" + report)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         // No email app: any app the user picks instead.
@@ -68,7 +68,7 @@ object CrashReports {
 
     fun share(context: Context, report: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-            .putExtra(Intent.EXTRA_SUBJECT, "Leftovers crash report")
+            .putExtra(Intent.EXTRA_SUBJECT, "Zero2nine crash report")
             .putExtra(Intent.EXTRA_TEXT, report)
         context.startActivity(Intent.createChooser(send, "Share the crash report").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }

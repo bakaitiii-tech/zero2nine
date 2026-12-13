@@ -43,7 +43,7 @@ object UpdateCheck {
     /** [publishedAt]: when it went up (epoch millis), for the Dev build, whose version doesn't change. */
     data class Release(val version: String, val url: String, val publishedAt: Long = 0)
 
-    /** Leftovers Dev follows the Dev build, not releases. */
+    /** Zero2nine Dev follows the Dev build, not releases. */
     fun isDevBuild(context: Context) = context.packageName.endsWith(".dev")
 
     /** A release as one string, to keep the one found until it's installed. */
@@ -61,7 +61,7 @@ object UpdateCheck {
 
     fun createChannel(context: Context) {
         val channel = NotificationChannel(CHANNEL_ID, "New versions", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "When a newer version of Leftovers is out"
+            description = "When a newer version of Zero2nine is out"
         }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
@@ -140,7 +140,7 @@ object UpdateCheck {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_wallet)
-            .setContentTitle(if (release.version.startsWith("Dev")) "A new Leftovers ${release.version} is out" else "Leftovers ${release.version} is out")
+            .setContentTitle(if (release.version.startsWith("Dev")) "A new Zero2nine ${release.version} is out" else "Zero2nine ${release.version} is out")
             .setContentText(if (release.version.startsWith("Dev")) "Tap to download it." else "Tap to see what's new. F-Droid and Obtainium will offer it too.")
             .setContentIntent(open)
             .setAutoCancel(true)

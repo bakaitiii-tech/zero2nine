@@ -41,7 +41,7 @@ object DebtReminder {
     }
 
     /**
-     * The reminder with a link under it: a friend who also uses Leftovers taps it and the entries are added to
+     * The reminder with a link under it: a friend who also uses Zero2nine taps it and the entries are added to
      * their Money owed, the other way round. The entries travel in the link itself, not through a server.
      */
     suspend fun withLink(context: Context, balance: PersonBalance, currency: String, format: (Long) -> String): String {
@@ -56,7 +56,7 @@ object DebtReminder {
         // Turned off: the message alone, with no link (and so no preview card in the chat app).
         if (!settings.reminderLink()) return text + ways
         val link = SharedOwed.link(device, currency, balance.entries, pay, splits) ?: return text + ways
-        return text + ways + "\n\nSee it, and add it to your Leftovers with a tap:\n" + link
+        return text + ways + "\n\nSee it, and add it to your Zero2nine with a tap:\n" + link
     }
 
     /**
@@ -82,7 +82,7 @@ object DebtReminder {
         if (shares.none { it.amountMinor > 0 && !it.settled }) return null
         if (!settings.reminderLink()) return groupMessage(note, split, shares, format) + payLines(pay, currency)
         val link = SharedOwed.groupLink(settings.syncDevice(), currency, shares, split, pay) ?: return null
-        return groupMessage(note, split, shares, format) + payLines(pay, currency) + "\n\nTap your name to see your share, pay, or add it to your Leftovers:\n" + link
+        return groupMessage(note, split, shares, format) + payLines(pay, currency) + "\n\nTap your name to see your share, pay, or add it to your Zero2nine:\n" + link
     }
 
     /** The group bills [balance]'s entries were split from: each one's total, and how many shared it. */

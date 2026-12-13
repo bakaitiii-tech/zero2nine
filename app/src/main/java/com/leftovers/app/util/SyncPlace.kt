@@ -52,7 +52,7 @@ class FolderPlace(private val context: Context, private val tree: Uri) : SyncPla
 }
 
 /**
- * A folder on the user's own WebDAV server, such as Nextcloud (https://cloud.example.com/remote.php/dav/files/NAME/Leftovers)
+ * A folder on the user's own WebDAV server, such as Nextcloud (https://cloud.example.com/remote.php/dav/files/NAME/Zero2nine)
  * or ownCloud. Only https addresses; the folder is made if it isn't there yet.
  */
 class WebDavPlace(

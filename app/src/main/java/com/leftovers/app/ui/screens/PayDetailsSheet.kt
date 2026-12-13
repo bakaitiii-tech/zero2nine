@@ -23,7 +23,7 @@ import com.leftovers.app.util.SharedOwed
 /**
  * How friends can pay you back. UPI, for India: a UPI ID and the name it's under. Other ways, for everyone else: a
  * payment link (PayPal.me, Revolut, Wise or any https link) and bank details to copy. They go in the reminders you
- * send from Money owed, where the link's page and a friend's Leftovers turn them into buttons.
+ * send from Money owed, where the link's page and a friend's Zero2nine turn them into buttons.
  */
 @Composable
 fun PayDetailsSheet(current: SharedOwed.Pay, onSave: (SharedOwed.Pay) -> Unit, onDismiss: () -> Unit) {

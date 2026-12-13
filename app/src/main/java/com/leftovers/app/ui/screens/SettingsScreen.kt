@@ -456,7 +456,7 @@ class SettingsViewModel(
             com.leftovers.app.util.UpdateCheck.latest(com.leftovers.app.util.UpdateCheck.isDevBuild(context)).fold(
                 { release ->
                     if (com.leftovers.app.util.UpdateCheck.isNewerThanInstalled(context, release)) {
-                        onResult("Leftovers ${release.version} is out")
+                        onResult("Zero2nine ${release.version} is out")
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     } else {
                         onResult("You have the latest version")
@@ -636,13 +636,13 @@ fun SettingsScreen(
         if (tree != null) {
             // Android has to let the app keep the folder, or the next backup would fail (#41).
             if (com.leftovers.app.util.FolderAccess.keep(context, tree, listOf(settings?.syncDir))) viewModel.enableAutoBackup(context, tree) { toast(it) }
-            else toast("Android won't let Leftovers keep that folder. Try another one")
+            else toast("Android won't let Zero2nine keep that folder. Try another one")
         }
     }
     val pickSyncFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         if (tree != null) {
             if (com.leftovers.app.util.FolderAccess.keep(context, tree, listOf(settings?.autoBackupDir))) viewModel.enableSync(context, tree) { toast(it) }
-            else toast("Android won't let Leftovers keep that folder. Try another one")
+            else toast("Android won't let Zero2nine keep that folder. Try another one")
         }
     }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -1040,7 +1040,7 @@ fun SettingsScreen(
                                     val link by viewModel.reminderLink.collectAsStateWithLifecycle()
                                     ToggleRow(
                                         Lucide.Link, "Add app link", link, viewModel::setReminderLink,
-                                        detail = "Shows as a preview card in chat apps. Tapping it shows what it's for, a Pay button, and adds it to their Leftovers.",
+                                        detail = "Shows as a preview card in chat apps. Tapping it shows what it's for, a Pay button, and adds it to their Zero2nine.",
                                     )
                                 }
                             }
@@ -1153,7 +1153,7 @@ fun SettingsScreen(
                             if (notificationAccess) {
                                 "Reads only notifications from ${com.leftovers.app.util.PaymentApps.names.values.joinToString(", ")}, and only a fingerprint of each is kept. Offers and reminders are skipped."
                             } else {
-                                "Turn on notification access for Leftovers in the screen that opened, then come back."
+                                "Turn on notification access for Zero2nine in the screen that opened, then come back."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = c.textSecondary,
@@ -1196,7 +1196,7 @@ fun SettingsScreen(
                                         toast("Android couldn't add the launcher shortcut")
                                     }
                                 },
-                                detail = "Hold the Leftovers icon and tap Quick add. Android doesn't let apps bind the power button.",
+                                detail = "Hold the Zero2nine icon and tap Quick add. Android doesn't let apps bind the power button.",
                             )
                         }
                     }
@@ -1393,20 +1393,19 @@ fun SettingsScreen(
                         Spacer(Modifier.width(6.dp))
                         val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
                         val where = if (s.syncDir != null || s.syncServer != null) "Stored on your devices only" else "Stored only on this device"
-                        Text("$where · Leftovers $version", style = MaterialTheme.typography.bodySmall, color = c.textTertiary, textAlign = TextAlign.Center)
+                        Text("$where · Zero2nine $version", style = MaterialTheme.typography.bodySmall, color = c.textTertiary, textAlign = TextAlign.Center)
                     }
                 }
                 item {
                     val uriHandler = LocalUriHandler.current
                     Text(
-                        "Made by C. Sai Saharsh · GitHub",
+                        "Made by Anukul Ranjan",
                         style = MaterialTheme.typography.bodySmall,
                         color = c.textTertiary,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
-                            .clickable { uriHandler.openUri("https://github.com/saisaharsh3") }
                             .padding(vertical = 8.dp),
                     )
                 }
@@ -1445,7 +1444,7 @@ fun SettingsScreen(
                             onNeedPassword = { wrong -> lockedRestore = uri to wrong },
                             // Not a backup, but maybe a statement or another app's export: offer its entries instead.
                             onNotBackup = {
-                                viewModel.readCsv(context, uri, onNeedPassword = { wrong -> lockedPdf = uri to wrong }) { message -> toast("That isn't a Leftovers backup. $message") }
+                                viewModel.readCsv(context, uri, onNeedPassword = { wrong -> lockedPdf = uri to wrong }) { message -> toast("That isn't a Zero2nine backup. $message") }
                             },
                         ) { toast(it) }
                     }
@@ -1557,7 +1556,7 @@ fun SettingsScreen(
                     Text("WebDAV server", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary)
                     GlassTextField(url, { url = it.trim(); error = null }, placeholder = "https://", label = "Folder address", keyboardType = KeyboardType.Uri)
                     Text(
-                        "For Nextcloud: https://your-server/remote.php/dav/files/your-name/Leftovers",
+                        "For Nextcloud: https://your-server/remote.php/dav/files/your-name/Zero2nine",
                         style = MaterialTheme.typography.bodySmall,
                         color = c.textTertiary,
                         modifier = Modifier.padding(start = 6.dp),
@@ -1688,7 +1687,7 @@ fun SettingsScreen(
                                     if (earned > 0) "${money.format(earned)} income" else null,
                                 ).joinToString(" and ").takeIf { it.isNotEmpty() }?.let { "$it in total." }
                             } else null,
-                            if (preview.duplicates > 0) "${preview.duplicates} already in Leftovers ${if (preview.duplicates == 1) "is" else "are"} skipped." else null,
+                            if (preview.duplicates > 0) "${preview.duplicates} already in Zero2nine ${if (preview.duplicates == 1) "is" else "are"} skipped." else null,
                             if (preview.noCategory > 0) "${if (preview.noCategory == adding) "They have" else "${preview.noCategory} have"} no category, so ${if (preview.noCategory == 1) "it goes" else "they go"} to Other; change any later." else null,
                             preview.newCategories.takeIf { it.isNotEmpty() }?.let { list ->
                                 val names = list.map { it.second }
@@ -1904,8 +1903,8 @@ private fun LockOptionsSheet(
             Text(
                 when (method) {
                     "PHONE" -> "Your fingerprint, face or the phone's own screen lock."
-                    "PIN" -> "A PIN just for Leftovers, ${com.leftovers.app.util.AppPasscode.MIN_PIN} to ${com.leftovers.app.util.AppPasscode.MAX_PIN} digits, separate from the phone's lock."
-                    else -> "A password just for Leftovers, at least ${com.leftovers.app.util.AppPasscode.MIN_PASSWORD} characters."
+                    "PIN" -> "A PIN just for Zero2nine, ${com.leftovers.app.util.AppPasscode.MIN_PIN} to ${com.leftovers.app.util.AppPasscode.MAX_PIN} digits, separate from the phone's lock."
+                    else -> "A password just for Zero2nine, at least ${com.leftovers.app.util.AppPasscode.MIN_PASSWORD} characters."
                 } + if (method != "PHONE") " It can't be recovered; if you forget it, the phone's screen lock still opens the app${if (phoneLock) "" else " once you set one up"}." else "",
                 style = MaterialTheme.typography.bodySmall,
                 color = c.textSecondary,

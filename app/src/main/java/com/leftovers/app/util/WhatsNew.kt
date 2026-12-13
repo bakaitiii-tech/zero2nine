@@ -22,7 +22,7 @@ object WhatsNew {
     val headlines = listOf(
         Headline("Money owed, settled by itself", "A friend paying you back isn't income.", "The bank text is recognised as theirs, however the bank writes the name, and one tap settles it in Money owed instead of counting it as money in."),
         Headline("Getting paid", "Pay me back, in one tap.", "Add your UPI ID, or for friends where UPI isn't used, a payment link or bank details. Reminders carry them, and Pay with UPI opens their UPI app with the amount filled in. Never a PIN."),
-        Headline("Group splits", "One message for the whole group.", "Share a split bill with the group chat: everyone's share in one message, and a link where each taps their own name to pay you or add it to their Leftovers."),
+        Headline("Group splits", "One message for the whole group.", "Share a split bill with the group chat: everyone's share in one message, and a link where each taps their own name to pay you or add it to their Zero2nine."),
         Headline("Subscriptions", "Logged when you really pay.", "A subscription can wait for its bank text: it's logged that day, for that amount. A salary a few days late, or the gym paid at the end of the month, moves the entry instead of adding a second. No message? It waits under Due."),
         Headline("Balances from SMS", "The balance your bank sees.", "When a bank text gives your balance, the account shows it next to its own, with Match when they differ. Small payments up to an amount you choose can be added for you."),
         Headline("Budgets", "A fresh start after a big day.", "Over today? Show the new daily limit for the days left. The budget's own spending sits on its screen, and budgets of any length are set with a tap."),

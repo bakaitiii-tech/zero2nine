@@ -8,7 +8,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Money owed sent to a friend's Leftovers: the link carries the entries, and they arrive the other way round. */
+/** Money owed sent to a friend's Zero2nine: the link carries the entries, and they arrive the other way round. */
 class SharedOwedTest {
     private val lent = Debt(id = 4, person = "Asha", amountMinor = 25_000, note = "Dinner", epochDay = 20_760, createdAt = 1_700_000_000_000)
     private val paidBack = Debt(id = 5, person = "Asha", amountMinor = -5_000, note = "", epochDay = 20_762, createdAt = 1_700_000_500_000, repayment = true)
@@ -119,7 +119,7 @@ class SharedOwedTest {
     @Test
     fun `the UPI address opens a UPI app with the amount, in rupees only`() {
         assertEquals(
-            "upi://pay?pa=asha.k%40okaxis&pn=Asha%20K&am=250.00&cu=INR&tn=Leftovers",
+            "upi://pay?pa=asha.k%40okaxis&pn=Asha%20K&am=250.00&cu=INR&tn=Zero2nine",
             SharedOwed.upiUri(pay, 25_000, "INR"),
         )
         assertNull(SharedOwed.upiUri(pay, 25_000, "EUR"))
@@ -255,7 +255,7 @@ class SharedOwedTest {
     }
 
     @Test
-    fun `Leftovers Dev sends links to its own page, so they open Leftovers Dev`() {
+    fun `Zero2nine Dev sends links to its own page, so they open Zero2nine Dev`() {
         val debt = com.leftovers.app.data.Debt(id = 9, person = "Ravi", amountMinor = 100_00, note = "Lunch", epochDay = 20_770)
         try {
             SharedOwed.devBuild = true

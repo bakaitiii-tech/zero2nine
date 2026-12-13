@@ -65,7 +65,7 @@ open class MainActivity : FragmentActivity() {
 
     /** Set when the widget or reminder asks to jump straight to "add". */
     private var openAddRequest by mutableStateOf(false)
-    /** Money owed sent from a friend's Leftovers, in the link this was opened with; shown once the app is unlocked. */
+    /** Money owed sent from a friend's Zero2nine, in the link this was opened with; shown once the app is unlocked. */
     private var sharedOwed by mutableStateOf<com.leftovers.app.util.SharedOwed.Shared?>(null)
 
     private fun readShared(intent: Intent) {
@@ -142,6 +142,7 @@ open class MainActivity : FragmentActivity() {
                     darkTheme = dark, dynamicColor = s.dynamicColor, glassEffects = s.glassEffects || photo != null, pureBlack = s.pureBlack,
                     backdrop = backdrop, photo = photo?.photo, frost = photo?.frost, blackText = blackText == true, photoDim = s.photoDim,
                     accent = s.accentColor.takeIf { it != 0L }?.let { androidx.compose.ui.graphics.Color(it) },
+                    nothingStyle = s.accentColor == (0xFFD71921L and 0xFFFFFFFFL),
                 ) {
                     // Cards are liquid glass over a photo where the phone can draw it (Android 13+), with glass on.
                     val bgBackdrop = com.kyant.backdrop.backdrops.rememberLayerBackdrop()
@@ -193,7 +194,7 @@ open class MainActivity : FragmentActivity() {
                                 val done = { com.leftovers.app.util.CrashReports.clear(this@MainActivity); crash = null }
                                 com.leftovers.app.ui.screens.GlassAlertDialog(
                                     onDismissRequest = done,
-                                    title = { androidx.compose.material3.Text("Leftovers closed unexpectedly") },
+                                    title = { androidx.compose.material3.Text("Zero2nine closed unexpectedly") },
                                     text = {
                                         androidx.compose.material3.Text(
                                             "A short report would help fix it. It has the app and Android version, the phone model and the error, " +
@@ -335,7 +336,7 @@ open class MainActivity : FragmentActivity() {
             },
         )
         val info = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Unlock Leftovers")
+            .setTitle("Unlock Zero2nine")
             .setSubtitle("Use your fingerprint or face")
             .setNegativeButtonText(if (kind == com.leftovers.app.util.AppPasscode.Kind.PIN) "Use PIN" else "Use password")
             .setAllowedAuthenticators(BIOMETRIC_WEAK)
@@ -367,7 +368,7 @@ open class MainActivity : FragmentActivity() {
             },
         )
         val info = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Unlock Leftovers")
+            .setTitle("Unlock Zero2nine")
             .setSubtitle("Use your fingerprint, face or screen lock")
             .apply {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

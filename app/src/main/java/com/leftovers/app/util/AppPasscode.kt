@@ -15,7 +15,7 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
 /**
- * Leftovers' own PIN or password for app lock, instead of the phone's screen lock. Only a salted PBKDF2 hash is
+ * Zero2nine's own PIN or password for app lock, instead of the phone's screen lock. Only a salted PBKDF2 hash is
  * kept, never the code itself, and it's never written into a backup. Wrong tries make the next one wait longer.
  */
 class AppPasscode(context: Context) {

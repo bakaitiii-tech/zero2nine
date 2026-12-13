@@ -250,7 +250,7 @@ fun RecapScreen(onClose: () -> Unit, viewModel: RecapViewModel = viewModel(facto
     }
 }
 
-/** Shares the page on a solid background with a small "Leftovers" mark, through the share sheet. */
+/** Shares the page on a solid background with a small "Zero2nine" mark, through the share sheet. */
 private suspend fun shareRecap(context: Context, page: Bitmap, background: Int, footer: Int) {
     val uri = withContext(Dispatchers.IO) {
         val src = page.copy(Bitmap.Config.ARGB_8888, false)
@@ -263,7 +263,7 @@ private suspend fun shareRecap(context: Context, page: Bitmap, background: Int, 
                 textSize = src.width / 28f
                 textAlign = Paint.Align.CENTER
             }
-            drawText("Leftovers", src.width / 2f, src.height - src.width / 12f, paint)
+            drawText("Zero2nine", src.width / 2f, src.height - src.width / 12f, paint)
         }
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(dir, "recap.png")

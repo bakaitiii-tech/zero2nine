@@ -106,7 +106,7 @@ class AssistantTools(private val container: AppContainer, private val privacy: A
         add(ToolSpec("list_subscriptions", "Subscriptions and recurring income with amount, billing day and next charge date.", emptyList()))
         add(ToolSpec("list_goals", "Savings goals with target, amount saved and what is needed each month.", emptyList()))
         add(ToolSpec(
-            "app_help", "How to do something in Leftovers, or where a feature is: the app's own guide. Use it for any question about using the app.",
+            "app_help", "How to do something in Zero2nine, or where a feature is: the app's own guide. Use it for any question about using the app.",
             listOf(Param("question", "string", "What the user wants to do or find, e.g. transfer between accounts", required = true)),
         ))
         // Files to share: made on the phone, then Android's share sheet opens; nothing is sent by the AI.
@@ -246,7 +246,7 @@ class AssistantTools(private val container: AppContainer, private val privacy: A
         val accounts = container.accounts.accounts.first()
         val defaultAccount = container.settings.settings.first().defaultAccountId
         return buildString {
-            append("You are the assistant inside Leftovers, a private expense tracker on the user's phone. ")
+            append("You are the assistant inside Zero2nine, a private expense tracker on the user's phone. ")
             append("Today is ${LocalDate.now()} (${LocalDate.now().dayOfWeek.name.lowercase()}) and amounts are in $currency.\n")
             append("Expense categories: ${categories.filter { it.type == TxType.EXPENSE && !it.hidden }.joinToString { it.name }}.\n")
             append("Income categories: ${categories.filter { it.type == TxType.INCOME && !it.hidden }.joinToString { it.name }}.\n")

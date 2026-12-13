@@ -148,7 +148,12 @@ fun LooksPicker(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        Text("Accent colour", style = MaterialTheme.typography.labelMedium, color = c.textSecondary, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+        val selectedAccent = if (s.accentColor == 0L) {
+            "Default"
+        } else {
+            accentChoices.firstOrNull { (_, color) -> (color.toArgb().toLong() and 0xFFFFFFFFL) == s.accentColor }?.first ?: "Custom"
+        }
+        Text("Accent colour · $selectedAccent", style = MaterialTheme.typography.labelMedium, color = c.textSecondary, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             // Default: lime in the dark theme, ink in the light one, or the wallpaper's when that's on.
             Swatch(Brush.sweepGradient(accentChoices.map { it.second } + accentChoices.first().second), s.accentColor == 0L, "Default") { onAccent(0L) }

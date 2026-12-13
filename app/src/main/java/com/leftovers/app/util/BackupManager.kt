@@ -378,5 +378,5 @@ class BackupManager(
     }
 }
 
-/** The file picked to restore isn't a Leftovers backup, e.g. a bank statement or another app's export. */
-class NotABackupException : Exception("This isn't a Leftovers backup")
+/** The file picked to restore isn't a Zero2nine backup, e.g. a bank statement or another app's export. */
+class NotABackupException : Exception("This isn't a Zero2nine backup")

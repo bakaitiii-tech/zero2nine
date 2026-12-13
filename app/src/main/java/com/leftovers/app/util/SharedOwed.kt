@@ -6,7 +6,7 @@ import org.json.JSONObject
 import java.util.Base64
 
 /**
- * Money owed, sent to a friend who also uses Leftovers: a link in the message you send them carries the open entries
+ * Money owed, sent to a friend who also uses Zero2nine: a link in the message you send them carries the open entries
  * between you, and their app adds them the other way round (what you lent, they borrowed). Nothing goes through a
  * server: the entries are in the link itself, after the "#", which a browser never sends anywhere.
  */
@@ -15,11 +15,11 @@ object SharedOwed {
     const val PAGE = "https://saisaharsh3.github.io/Leftovers/add"
     const val SCHEME = "leftovers"
     const val HOST = "owed"
-    /** Leftovers Dev's own page and scheme, so a link it sends opens Leftovers Dev, not the real app. */
+    /** Zero2nine Dev's own page and scheme, so a link it sends opens Zero2nine Dev, not the real app. */
     const val DEV_PAGE = "https://saisaharsh3.github.io/Leftovers/add-dev"
     const val DEV_SCHEME = "leftovers-dev"
 
-    /** Set when Leftovers Dev starts; its links use [DEV_PAGE]. */
+    /** Set when Zero2nine Dev starts; its links use [DEV_PAGE]. */
     @Volatile var devBuild = false
     val page: String get() = if (devBuild) DEV_PAGE else PAGE
 
@@ -269,7 +269,7 @@ object SharedOwed {
      * The address that opens the phone's UPI app (Google Pay, PhonePe, Paytm, BHIM...) with the payment filled in:
      * to [pay]'s UPI ID, for [amountMinor] rupees. Null without a UPI ID or when the amount isn't in rupees.
      */
-    fun upiUri(pay: Pay, amountMinor: Long, currency: String, note: String = "Leftovers"): String? {
+    fun upiUri(pay: Pay, amountMinor: Long, currency: String, note: String = "Zero2nine"): String? {
         if (pay.upi.isBlank() || amountMinor <= 0 || (currency.isNotBlank() && currency != "INR")) return null
         fun enc(s: String) = java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20")
         val name = pay.name.ifBlank { pay.upi.substringBefore('@') }

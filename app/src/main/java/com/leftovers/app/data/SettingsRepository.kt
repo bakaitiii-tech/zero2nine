@@ -326,7 +326,7 @@ class SettingsRepository(context: Context) {
     val payShareFlow = store.data.map { it[PAY_SHARE] ?: true }
     suspend fun payShare(): Boolean = payShareFlow.first()
     suspend fun setPayShare(on: Boolean) = store.edit { it[PAY_SHARE] = on }
-    /** Whether reminders carry the link a friend opens to see it, pay, or add it to their Leftovers (on unless turned off). */
+    /** Whether reminders carry the link a friend opens to see it, pay, or add it to their Zero2nine (on unless turned off). */
     val reminderLinkFlow = store.data.map { it[REMINDER_LINK] ?: true }
     suspend fun reminderLink(): Boolean = reminderLinkFlow.first()
     suspend fun setReminderLink(on: Boolean) = store.edit { it[REMINDER_LINK] = on }

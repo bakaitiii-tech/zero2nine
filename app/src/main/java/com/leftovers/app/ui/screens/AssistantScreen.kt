@@ -1279,7 +1279,7 @@ private fun OnDeviceElsewhere() {
             .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Not in this version of Leftovers", style = MaterialTheme.typography.titleSmall, color = c.textPrimary)
+        Text("Not in this version of Zero2nine", style = MaterialTheme.typography.titleSmall, color = c.textPrimary)
         Text(
             "The phone's own AI (Gemini Nano, on phones like the Pixel 9 and OnePlus 15R) uses a Google library that " +
                 "isn't open source, so F-Droid can't include it. The same app with it built in is on GitHub: download " +

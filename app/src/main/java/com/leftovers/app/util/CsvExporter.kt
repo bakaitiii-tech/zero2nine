@@ -37,7 +37,7 @@ object CsvExporter {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/csv"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "Leftovers export")
+            putExtra(Intent.EXTRA_SUBJECT, "Zero2nine export")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         return Intent.createChooser(send, "Export transactions")

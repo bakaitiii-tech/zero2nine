@@ -51,17 +51,17 @@ object OnDevice {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Throwable) {
-            runCatching { android.util.Log.w("Leftovers", "On-device AI status", e) }
+            runCatching { android.util.Log.w("Zero2nine", "On-device AI status", e) }
             problem = m.explain(e)
             LocalStatus.UNAVAILABLE
         }
     }
 
-    /** How long the phone's AI may take to start after Leftovers opens: Android loads it on first use. */
+    /** How long the phone's AI may take to start after Zero2nine opens: Android loads it on first use. */
     internal var startupMs = 15_000L
 
     /**
-     * The status once Android has had time to start its AI. Right after Leftovers opens, Android's AICore can
+     * The status once Android has had time to start its AI. Right after Zero2nine opens, Android's AICore can
      * answer "not available" for a few seconds while it loads the model; this asks again until it's ready, or the
      * time runs out. [onWaiting] is told while it waits, to say "Starting…" instead of "not ready".
      */

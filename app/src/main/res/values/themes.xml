@@ -1,13 +1,19 @@
 <resources>
-    <style name="Theme.Leftovers" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Zero2nine" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/splash_bg</item>
     </style>
 
-    <style name="Theme.Leftovers.QuickAdd" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Zero2nine.QuickAdd" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowIsFloating">true</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowAnimationStyle">@style/QuickAddWindowAnimation</item>
+    </style>
+
+    <style name="QuickAddWindowAnimation">
+        <item name="android:windowEnterAnimation">@anim/quick_add_enter</item>
+        <item name="android:windowExitAnimation">@anim/quick_add_exit</item>
     </style>
 </resources>

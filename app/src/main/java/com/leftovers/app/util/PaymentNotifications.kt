@@ -32,7 +32,7 @@ object PaymentApps {
         "com.dreamplug.androidapp" to "CRED",
     )
 
-    /** Whether the user has given Leftovers notification access in the phone's settings. */
+    /** Whether the user has given Zero2nine notification access in the phone's settings. */
     fun accessGranted(context: Context): Boolean = context.packageName in NotificationManagerCompat.getEnabledListenerPackages(context)
 
     fun component(context: Context) = ComponentName(context, PaymentNotificationListener::class.java)

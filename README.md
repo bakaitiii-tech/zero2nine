@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/saisaharsh3/Leftovers/main/docs/icon-96.png" width="96" alt="Leftovers app icon">
+<img src="https://raw.githubusercontent.com/saisaharsh3/Leftovers/main/docs/icon-96.png" width="96" alt="Zero2nine app icon">
 
-# Leftovers
+# Zero2nine
 
 **Know what's left.**
 A fast, private expense tracker for Android. Log a spend in two taps, see what's safe to spend
 today, plan for the things you want, and ask an AI about your money if you'd like to.
 
-**[saisaharsh3.github.io/Leftovers](https://saisaharsh3.github.io/Leftovers/)**
+**[Zero2nine](https://saisaharsh3.github.io/Leftovers/)**
 
 [![Build](https://github.com/saisaharsh3/Leftovers/actions/workflows/build.yml/badge.svg)](https://github.com/saisaharsh3/Leftovers/actions/workflows/build.yml)
 [![Download](https://img.shields.io/badge/Download-latest%20APK-CDF46F?logo=android&logoColor=black)](https://github.com/saisaharsh3/Leftovers/releases/latest)
@@ -25,7 +25,7 @@ today, plan for the things you want, and ask an AI about your money if you'd lik
 <a href="https://github.com/saisaharsh3/Leftovers/releases/latest"><img src="https://raw.githubusercontent.com/saisaharsh3/Leftovers/main/docs/badge-download.png" height="40" alt="Download the APK"></a>&nbsp;
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/saisaharsh3/Leftovers"><img src="https://raw.githubusercontent.com/saisaharsh3/Leftovers/main/docs/badge-obtainium.png" height="40" alt="Get it on Obtainium"></a>
 
-If Leftovers is useful to you, a ⭐ helps other people find it.
+If Zero2nine is useful to you, a ⭐ helps other people find it.
 
 <br>
 
@@ -38,9 +38,9 @@ Choose how sharp it is and how much it's dimmed, in **Settings → Appearance �
 
 </div>
 
-## Why Leftovers?
+## Why Zero2nine?
 
-Most budget apps want an account, show ads, or send your spending to a server. Leftovers doesn't.
+Most budget apps want an account, show ads, or send your spending to a server. Zero2nine doesn't.
 
 - **It answers the question you actually have:** *how much can I spend today?* What's left this month,
   minus bills still due, spread over the days remaining.
@@ -97,7 +97,7 @@ Most budget apps want an account, show ads, or send your spending to a server. L
   account (like a wallet) to see just that account's balance, spending and income
 - Money owed: what you lent or borrowed and from whom, kept out of your budget. It moves the account the money
   went from or into while it's open, and can be paid back in full or a bit at a time. **Remind** sends someone
-  who owes you a friendly message through WhatsApp, SMS or any app, with a link: if they use Leftovers too, a tap
+  who owes you a friendly message through WhatsApp, SMS or any app, with a link: if they use Zero2nine too, a tap
   adds it to their own Money owed (the amounts are in the link itself, so nothing goes through a server)
 - A friend paying you back is recognised: a detected payment from someone who owes you (or to someone you owe)
   asks *"Arjun paying you back?"*, and one tap settles it in Money owed instead of counting it as income. Names
@@ -235,7 +235,7 @@ OpenRouter passes requests on to the model's own provider).
 
 ## Install
 
-**F-Droid:** Leftovers is [on F-Droid](https://f-droid.org/packages/com.leftovers.app/). Install it from the F-Droid
+**F-Droid:** Zero2nine is [on F-Droid](https://f-droid.org/packages/com.leftovers.app/). Install it from the F-Droid
 app and updates arrive there. F-Droid ships the same signed APK as the GitHub releases, so you can switch between
 the two without losing data.
 
@@ -276,7 +276,7 @@ cd Leftovers
 ./gradlew testDebugUnitTest    # unit tests: budget maths, forecasts, backups, database upgrades, privacy, every AI provider's format
 ```
 
-Debug builds install as a separate app, **Leftovers Dev** (amber icon), so they never touch the real app's data.
+Debug builds install as a separate app, **Zero2nine Dev** (amber icon), so they never touch the real app's data.
 On Windows use `gradlew.bat`. If Gradle can't find the SDK, create `local.properties` with
 `sdk.dir=/path/to/Android/Sdk` (Android Studio does this for you).
 
@@ -345,7 +345,7 @@ app/src/main/java/com/leftovers/app/
 
 - **Try the newest changes:** every push to `dev` is published as a
   [Dev build](https://github.com/saisaharsh3/Leftovers/releases/tag/dev-build) that installs next to the real app, with its
-  own data. To get each new one automatically, [add Leftovers Dev to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.leftovers.app.dev%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fsaisaharsh3%252FLeftovers%2522%252C%2522author%2522%253A%2522saisaharsh3%2522%252C%2522name%2522%253A%2522Leftovers%2520Dev%2522%252C%2522preferredApkIndex%2522%253A0%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522includePrereleases%255C%2522%253A%2520true%252C%2520%255C%2522fallbackToOlderReleases%255C%2522%253A%2520false%252C%2520%255C%2522filterReleaseTitlesByRegEx%255C%2522%253A%2520%255C%2522%255EDev%2520build%255C%2522%252C%2520%255C%2522filterReleaseNotesByRegEx%255C%2522%253A%2520%255C%2522%255C%2522%252C%2520%255C%2522verifyLatestTag%255C%2522%253A%2520false%252C%2520%255C%2522useLatestAssetDateAsReleaseDate%255C%2522%253A%2520true%252C%2520%255C%2522releaseTitleAsVersion%255C%2522%253A%2520false%252C%2520%255C%2522trackOnly%255C%2522%253A%2520false%252C%2520%255C%2522versionExtractionRegEx%255C%2522%253A%2520%255C%2522%255C%2522%252C%2520%255C%2522matchGroupToUse%255C%2522%253A%2520%255C%2522%255C%2522%252C%2520%255C%2522versionDetection%255C%2522%253A%2520false%252C%2520%255C%2522releaseDateAsVersion%255C%2522%253A%2520true%252C%2520%255C%2522apkFilterRegEx%255C%2522%253A%2520%255C%2522leftovers-dev%255C%255C%255C%255C.apk%255C%2522%252C%2520%255C%2522invertAPKFilter%255C%2522%253A%2520false%252C%2520%255C%2522autoApkFilterByArch%255C%2522%253A%2520true%252C%2520%255C%2522appName%255C%2522%253A%2520%255C%2522Leftovers%2520Dev%255C%2522%257D%2522%257D) (tap **Continue** when it asks to import).
+  own data. To get each new one automatically, [add Zero2nine Dev to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.leftovers.app.dev%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fsaisaharsh3%252FLeftovers%2522%252C%2522author%2522%253A%2522saisaharsh3%2522%252C%2522name%2522%253A%2522Zero2nine%2520Dev%2522%252C%2522preferredApkIndex%2522%253A0%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522includePrereleases%255C%2522%253A%2520true%252C%2520%255C%2522fallbackToOlderReleases%255C%2522%253A%2520false%252C%2520%255C%2522filterReleaseTitlesByRegEx%255C%2522%253A%2520%255C%2522%255EDev%2520build%255C%2522%252C%2520%255C%2522filterReleaseNotesByRegEx%255C%2522%253A%2520%255C%2522%255C%2522%252C%2520%255C%2522verifyLatestTag%255C%2522%253A%2520false%252C%2520%255C%2522useLatestAssetDateAsReleaseDate%255C%2522%253A%2520true%252C%2520%255C%2522releaseTitleAsVersion%255C%2522%253A%2520false%252C%2520%255C%2522trackOnly%255C%2522%253A%2520false%252C%2520%255C%2522versionExtractionRegEx%255C%2522%253A%2520%255C%2522%255C%2522%252C%2520%255C%2522matchGroupToUse%255C%2522%253A%2520%255C%2522%255C%2522%252C%2520%255C%2522versionDetection%255C%2522%253A%2520false%252C%2520%255C%2522releaseDateAsVersion%255C%2522%253A%2520true%252C%2520%255C%2522apkFilterRegEx%255C%2522%253A%2520%255C%2522leftovers-dev%255C%255C%255C%255C.apk%255C%2522%252C%2520%255C%2522invertAPKFilter%255C%2522%253A%2520false%252C%2520%255C%2522autoApkFilterByArch%255C%2522%253A%2520true%252C%2520%255C%2522appName%255C%2522%253A%2520%255C%2522Zero2nine%2520Dev%255C%2522%257D%2522%257D) (tap **Continue** when it asks to import).
 - **Report a bug, suggest an idea or ask a question** with the [issue forms](https://github.com/saisaharsh3/Leftovers/issues/new/choose).
   [Discussions](https://github.com/saisaharsh3/Leftovers/discussions/categories/announcements) is for announcements: new
   versions, pre-releases to test and big news.
@@ -364,4 +364,4 @@ app/src/main/java/com/leftovers/app/
 
 [MIT](https://github.com/saisaharsh3/Leftovers/blob/main/LICENSE). Third-party assets are listed in [THIRD_PARTY_NOTICES.md](https://github.com/saisaharsh3/Leftovers/blob/main/THIRD_PARTY_NOTICES.md).
 
-Made by C. Sai Saharsh · [github.com/saisaharsh3](https://github.com/saisaharsh3)
+Made by Anukul Ranjan

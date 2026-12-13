@@ -9,7 +9,7 @@ import java.time.format.DateTimeFormatterBuilder
 import java.util.Locale
 
 /**
- * Reads entries from a table: Leftovers' own export, a bank statement, or another app's export, from CSV
+ * Reads entries from a table: Zero2nine's own export, a bank statement, or another app's export, from CSV
  * text or a spreadsheet already turned into rows by [StatementFile]. Columns are found by their names, so
  * the order doesn't matter. Nothing is saved here; see [Parsed].
  */
@@ -101,7 +101,7 @@ object CsvImporter {
         val taken = setOfNotNull(dateCol, amountCol, debitCol, creditCol, typeCol, categoryCol, accountCol, tagCol)
         val detailCol = detailNames.firstNotNullOfOrNull { n -> header.indexOf(n).takeIf { it >= 0 && it !in taken } }
             ?: header.indexOfFirst { h -> detailNames.any { n -> h.contains(n) && n.length > 5 } }.takeIf { it >= 0 && it !in taken }
-            // "Details" next to a "Note" (Leftovers' own export) is the details; on its own, a bank's description.
+            // "Details" next to a "Note" (Zero2nine's own export) is the details; on its own, a bank's description.
             ?: header.indexOf("details").takeIf { it >= 0 && it !in taken && header.indexOf("note") >= 0 }
         val noteCols = noteNames.mapNotNull { n -> header.indexOf(n).takeIf { it >= 0 && it !in taken && it != detailCol } }.distinct()
             .ifEmpty { listOfNotNull(column(noteNames)?.takeIf { it !in taken && it != detailCol }) }

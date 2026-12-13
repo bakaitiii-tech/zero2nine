@@ -519,7 +519,7 @@ fun LeftoversNavHost(
                     Toast(toast.orEmpty())
                 }
 
-                // Money owed sent from a friend's Leftovers, from the link the app was opened with.
+                // Money owed sent from a friend's Zero2nine, from the link the app was opened with.
                 sharedOwed?.let { com.leftovers.app.ui.screens.SharedOwedSheet(it, onDismiss = onSharedHandled) }
 
                 // Pop-up cards, above the tab bar and everything else.

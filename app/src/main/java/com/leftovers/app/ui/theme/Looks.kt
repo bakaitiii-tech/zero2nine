@@ -28,6 +28,7 @@ enum class Backdrop(val label: String, val a: Color, val b: Color, val c: Color)
 
 /** Accent colours to choose from; Default is lime in the dark theme and ink in the light one. */
 val accentChoices: List<Pair<String, Color>> = listOf(
+    "Nothing" to Color(0xFFD71921),
     "Lime" to Color(0xFFCDF46F),
     "Mint" to Color(0xFF7FD9A8),
     "Sky" to Color(0xFF7CC4FF),

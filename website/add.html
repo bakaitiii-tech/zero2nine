@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Money owed · Leftovers</title>
-  <meta name="description" content="What you owe a friend, or they owe you: see what it was for, pay them back, or add it to your Leftovers.">
+  <title>Money owed · Zero2nine</title>
+  <meta name="description" content="What you owe a friend, or they owe you: see what it was for, pay them back, or add it to your Zero2nine.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)">
-  <meta property="og:title" content="Money owed, from a friend's Leftovers">
-  <meta property="og:description" content="See what it was for, pay them back, or add it to your Leftovers with a tap.">
+  <meta property="og:title" content="Money owed, from a friend's Zero2nine">
+  <meta property="og:description" content="See what it was for, pay them back, or add it to your Zero2nine with a tap.">
   <meta property="og:image" content="https://saisaharsh3.github.io/Leftovers/assets/og-owed.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Leftovers">
+  <meta property="og:site_name" content="Zero2nine">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -66,13 +66,13 @@
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <main class="add-page">
     <section class="panel add-card" aria-labelledby="add-title">
-      <a class="add-brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>Leftovers</span></a>
+      <a class="add-brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>Zero2nine</span></a>
 
       <div id="found" hidden>
         <div style="display:grid;gap:18px">
           <div>
             <h3 id="add-title">A friend sent you this</h3>
-            <p class="add-kicker">From their Leftovers, to add to yours.</p>
+            <p class="add-kicker">From their Zero2nine, to add to yours.</p>
           </div>
           <div class="add-amount">
             <p class="label" id="label"></p>
@@ -80,7 +80,7 @@
             <p class="what" id="what"></p>
           </div>
           <ul class="add-lines" id="lines" hidden></ul>
-          <!-- With Leftovers installed, the link opens in the app and this page isn't seen: so getting it comes first. -->
+          <!-- With Zero2nine installed, the link opens in the app and this page isn't seen: so getting it comes first. -->
           <!-- How they'd like to be paid, when you owe them: their UPI app opens with the amount, or their link. -->
           <div class="add-pay" id="pay" hidden>
             <h4>Pay them back</h4>
@@ -91,10 +91,10 @@
             <p class="add-safe" id="pay-safe">Check the name your UPI app shows before you pay. Paying never needs anyone else's PIN.</p>
           </div>
           <div class="add-get" id="get">
-            <p class="add-why">Get Leftovers to keep track of this. It's free, has no ads or account, and your money stays on your phone. Then open this link again to add it.</p>
+            <p class="add-why">Get Zero2nine to keep track of this. It's free, has no ads or account, and your money stays on your phone. Then open this link again to add it.</p>
             <div class="add-actions">
-              <a class="pill primary" href="./#get">Get Leftovers</a>
-              <a class="pill quiet" id="open" href="#">I have Leftovers: open it</a>
+              <a class="pill primary" href="./#get">Get Zero2nine</a>
+              <a class="pill quiet" id="open" href="#">I have Zero2nine: open it</a>
             </div>
           </div>
           <p class="add-note" id="note">Nothing was uploaded: the amounts are in the link itself.</p>
@@ -116,9 +116,9 @@
         <div style="display:grid;gap:18px">
           <div>
             <h3>Nothing to add here</h3>
-            <p class="add-kicker">This link is incomplete. Ask your friend to send it again from Money owed in their Leftovers.</p>
+            <p class="add-kicker">This link is incomplete. Ask your friend to send it again from Money owed in their Zero2nine.</p>
           </div>
-          <div class="add-actions"><a class="pill quiet" href="./">About Leftovers</a></div>
+          <div class="add-actions"><a class="pill quiet" href="./">About Zero2nine</a></div>
         </div>
       </div>
     </section>
@@ -219,15 +219,15 @@
       // On Android the button hands the entries to the app; without the app it comes back to the site.
       var android = /Android/i.test(navigator.userAgent);
       var home = new URL("./", location.href).href;
-      // Sent from Leftovers Dev (this page as add-dev): its button opens Leftovers Dev, not the real app.
+      // Sent from Zero2nine Dev (this page as add-dev): its button opens Zero2nine Dev, not the real app.
       var scheme = /\/add-dev(\.html)?$/.test(location.pathname) ? "leftovers-dev" : "leftovers";
       $("open").href = android
         ? "intent://owed?d=" + code + "#Intent;scheme=" + scheme + ";S.browser_fallback_url=" + encodeURIComponent(home) + ";end"
         : scheme + "://owed?d=" + code;
       if (!android) {
-        // Leftovers is for Android: on a computer or an iPhone, say where to open it.
+        // Zero2nine is for Android: on a computer or an iPhone, say where to open it.
         $("open").hidden = true;
-        $("note").textContent = "Leftovers is an Android app: open this link on an Android phone to add it. Nothing was uploaded; the amounts are in the link itself.";
+        $("note").textContent = "Zero2nine is an Android app: open this link on an Android phone to add it. Nothing was uploaded; the amounts are in the link itself.";
       }
       // How they'd like to be paid back: only shown when you owe them, and only what passes the checks below.
       var p = data.p && typeof data.p === "object" ? data.p : null;
@@ -240,7 +240,7 @@
         var shown = false;
         if (upi && (!currency || currency === "INR")) {
           var amount = (net / 100).toFixed(2);
-          var q = "pa=" + encodeURIComponent(upi) + "&pn=" + encodeURIComponent(payee || upi.split("@")[0]) + "&am=" + amount + "&cu=INR&tn=" + encodeURIComponent("Leftovers");
+          var q = "pa=" + encodeURIComponent(upi) + "&pn=" + encodeURIComponent(payee || upi.split("@")[0]) + "&am=" + amount + "&cu=INR&tn=" + encodeURIComponent("Zero2nine");
           $("pay-upi").href = "upi://pay?" + q;
           $("pay-upi").textContent = "Pay " + money(net) + " with UPI";
           // A UPI app opens on a phone; on a computer, the ID to copy is what helps.

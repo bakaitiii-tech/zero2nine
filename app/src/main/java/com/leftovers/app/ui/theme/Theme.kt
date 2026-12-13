@@ -249,6 +249,7 @@ fun LeftoversTheme(
     blackText: Boolean = false,
     /** A chosen accent colour; null for the default (or the wallpaper's, when that's on). */
     accent: Color? = null,
+    nothingStyle: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val black = darkTheme && pureBlack
@@ -294,9 +295,54 @@ fun LeftoversTheme(
     }.let { if (black) it.copy(background = Color.Black, surface = Color.Black, surfaceContainerLowest = Color.Black, inverseOnSurface = Color.Black) else it }
         // A chosen accent wins over the wallpaper's.
         .let { s -> accent?.let { themedAccent(it, darkTheme) }?.let { (a, on) -> s.copy(primary = a, onPrimary = on) } ?: s }
-    val resolvedTokens = if (scheme.primary != tokens.accent) tokens.copy(accent = scheme.primary, onAccent = scheme.onPrimary) else tokens
+    val nothingTokens = if (nothingStyle) {
+        tokens.copy(
+            background = if (darkTheme) Color(0xFF000000) else Color(0xFFFFFFFF),
+            glass = if (darkTheme) Color(0xFF1B1B1D) else Color(0xFFF4F4F4),
+            glassStrong = if (darkTheme) Color(0xFF262626) else Color(0xFFEAEAEA),
+            borderTop = if (darkTheme) Color(0xFF333333) else Color(0xFFDCDCDC),
+            borderBottom = if (darkTheme) Color(0xFF333333) else Color(0xFFDCDCDC),
+            textPrimary = if (darkTheme) Color.White else Color.Black,
+            textSecondary = if (darkTheme) Color(0xFFB1B3B3) else Color(0xFF6E6E73),
+            textTertiary = if (darkTheme) Color(0xFFB1B3B3) else Color(0xFF6E6E73),
+            accent = Color(0xFFD71921),
+            onAccent = Color.White,
+        )
+    } else {
+        tokens
+    }
+    val resolvedScheme = if (nothingStyle) {
+        val background = if (darkTheme) Color(0xFF000000) else Color.White
+        val surface = if (darkTheme) Color(0xFF1B1B1D) else Color(0xFFF4F4F4)
+        val secondarySurface = if (darkTheme) Color(0xFF262626) else Color(0xFFEAEAEA)
+        val border = if (darkTheme) Color(0xFF333333) else Color(0xFFDCDCDC)
+        scheme.copy(
+            primary = Color(0xFFD71921),
+            onPrimary = Color.White,
+            background = background,
+            onBackground = if (darkTheme) Color.White else Color.Black,
+            surface = background,
+            onSurface = if (darkTheme) Color.White else Color.Black,
+            surfaceVariant = secondarySurface,
+            onSurfaceVariant = if (darkTheme) Color(0xFFB1B3B3) else Color(0xFF6E6E73),
+            surfaceContainerLowest = background,
+            surfaceContainerLow = surface,
+            surfaceContainer = surface,
+            surfaceContainerHigh = secondarySurface,
+            surfaceContainerHighest = secondarySurface,
+            outline = border,
+            outlineVariant = border,
+        )
+    } else {
+        scheme
+    }
+    val resolvedTokens = if (resolvedScheme.primary != nothingTokens.accent) {
+        nothingTokens.copy(accent = resolvedScheme.primary, onAccent = resolvedScheme.onPrimary)
+    } else {
+        nothingTokens
+    }
     val typography = AppTypography
     CompositionLocalProvider(LocalAppColors provides resolvedTokens) {
-        MaterialTheme(colorScheme = scheme, typography = typography, shapes = AppShapes, content = content)
+        MaterialTheme(colorScheme = resolvedScheme, typography = typography, shapes = AppShapes, content = content)
     }
 }
