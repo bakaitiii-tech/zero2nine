@@ -40,10 +40,8 @@ import com.leftovers.app.data.ThemeMode
 import com.leftovers.app.ui.LeftoversNavHost
 import com.leftovers.app.ui.components.AuroraBackground
 import com.leftovers.app.ui.components.LocalHazeState
-import com.leftovers.app.ui.components.LocalUndo
-import com.leftovers.app.ui.components.UndoState
 import com.leftovers.app.ui.screens.LockScreen
-import com.leftovers.app.ui.screens.EditorScreen
+import com.leftovers.app.ui.screens.QuickAddPopupScreen
 import com.leftovers.app.ui.screens.WelcomeScreen
 import com.leftovers.app.ui.theme.LeftoversTheme
 import com.leftovers.app.ui.theme.LocalAppColors
@@ -172,17 +170,13 @@ open class MainActivity : FragmentActivity() {
                                     scope.launch { container.settings.completeOnboarding(code) }
                                 }
                                 !showLock && quickAddWindow -> {
-                                    val undo = remember { UndoState(scope) }
-                                    CompositionLocalProvider(LocalUndo provides undo) {
-                                        EditorScreen(
-                                            onClose = { finish() },
-                                            onSaved = {
-                                                android.widget.Toast.makeText(this@MainActivity, it, android.widget.Toast.LENGTH_SHORT).show()
-                                                finish()
-                                            },
-                                            onManageCategories = { finish() },
-                                        )
-                                    }
+                                    QuickAddPopupScreen(
+                                        onClose = { finish() },
+                                        onSaved = {
+                                            android.widget.Toast.makeText(this@MainActivity, it, android.widget.Toast.LENGTH_SHORT).show()
+                                            finish()
+                                        },
+                                    )
                                 }
                                 !showLock -> LeftoversNavHost(
                                     openAdd = openAddRequest,

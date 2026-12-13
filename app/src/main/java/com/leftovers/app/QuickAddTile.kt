@@ -8,8 +8,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 
 /**
- * A Quick Settings tile ("Add expense"): one tap from the notification panel opens the keypad, the same way
- * the widget's add button does.
+ * A Quick Settings tile ("Add expense"): one tap from the notification panel opens the compact quick-add window.
  */
 class QuickAddTile : TileService() {
     override fun onStartListening() {
@@ -21,8 +20,7 @@ class QuickAddTile : TileService() {
 
     @SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
-        val intent = Intent(this, MainActivity::class.java)
-            .putExtra(MainActivity.EXTRA_OPEN_ADD, true)
+        val intent = Intent(this, QuickAddActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         // Opens even with the phone locked: the app's own lock (if on) still asks first.
         val open = {

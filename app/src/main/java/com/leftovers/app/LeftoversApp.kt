@@ -147,6 +147,11 @@ class AppContainer(private val context: Context) {
                     runCatching { com.leftovers.app.widget.QuickAddWidget().updateAll(context) }
                 }
         }
+        scope.launch {
+                settings.settings.map { it.quickAddShortcut }
+                    .distinctUntilChanged()
+                    .collect { QuickAddShortcut.setEnabled(context, it) }
+        }
         // Clear deleted entries older than the user's chosen keep period.
         scope.launch {
             delay(STARTUP_QUIET_MS)

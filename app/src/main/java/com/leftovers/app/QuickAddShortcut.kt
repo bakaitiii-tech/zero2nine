@@ -20,7 +20,7 @@ object QuickAddShortcut {
         val shortcut = ShortcutInfo.Builder(context, ID)
             .setShortLabel("Quick add")
             .setLongLabel("Add an entry in a pop-up")
-            .setIcon(Icon.createWithResource(context, R.drawable.ic_stat_wallet))
+            .setIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
             .setIntent(
                 Intent(context, QuickAddActivity::class.java)
                     .setAction(ACTION)
